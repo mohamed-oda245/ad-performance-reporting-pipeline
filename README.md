@@ -1,6 +1,6 @@
 # Ad Performance Reporting Pipeline
 
-A small, tested Python pipeline that turns daily ad-platform exports (Meta, Google, TikTok style) into channel KPIs, weekly trends, anomaly flags and a single-file HTML dashboard. SQL and pandas.
+Turns daily Meta, Google and TikTok exports into the numbers a client asks about: spend, CTR, CPA and ROAS per channel, what moved week over week, and what broke. One self-contained HTML report at the end.
 
 > **All data in this repo is synthetic.** It is produced by a seeded generator (`src/adreport/synth.py`) with three deliberately injected faults. No real ad accounts, clients or results are shown. To use it on your own export, pass `--csv` (columns listed below).
 
