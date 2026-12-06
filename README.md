@@ -2,6 +2,17 @@
 
 Turns daily Meta, Google and TikTok exports into the numbers a client asks about: spend, CTR, CPA and ROAS per channel, what moved week over week, and what broke. One self-contained HTML report at the end.
 
+1. **Checks Before It Counts** — schema, negative values, clicks above impressions and duplicate rows are caught, and bad input fails loudly instead of producing a number that looks fine.
+2. **Ratios From Sums** — CTR, CPC, CPA and ROAS come from summed numerators and denominators, never from averaging per-row ratios.
+3. **Names What Broke** — a rolling median and MAD over the previous 14 days flags the day a channel moved, with the date and the channel attached.
+4. **One File to Send** — the charts and tables inline into a single HTML report with no server and no dashboard login.
+
+## What the tests show
+
+- **6 tests** with `pytest -q`, one of which checks the SQL KPI results against pandas.
+- **3 of 3 injected faults found and nothing else**: a budget runaway, a campaign paused by mistake and a delivery drop, all planted in the seeded generator.
+- **The limit:** every row is synthetic. No real ad account, client or result is shown.
+
 > **All data in this repo is synthetic.** It is produced by a seeded generator (`src/adreport/synth.py`) with three deliberately injected faults. No real ad accounts, clients or results are shown. To use it on your own export, pass `--csv` (columns listed below).
 
 ![Generated report](docs/report.png)
